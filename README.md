@@ -94,3 +94,30 @@ repository does not silently change existing projects.
 - Codex: `adapters/codex/config.toml`
 
 It uses `codegraph serve --mcp` from `PATH`; no user-specific executable path is stored.
+
+## Machine Setup: graphify
+
+[graphify](https://github.com/Graphify-Labs/graphify) turns a repository into a local
+knowledge graph (tree-sitter AST; no account, code does not leave the machine) and adds a
+`/graphify` skill to Claude Code. Unlike the rest of this repository it is installed per
+machine, at user level, so every project and every session can use it.
+
+Run once on each machine (again to update; safe to repeat):
+
+```bash
+# Windows
+powershell -ExecutionPolicy Bypass -File .ai/common/scripts/install-graphify.ps1
+# macOS / Linux
+sh .ai/common/scripts/install-graphify.sh
+```
+
+The script installs `uv` if missing, installs a pinned `graphifyy` on its own Python
+(`-Version` / `--version` to change it), backs up `~/.claude/settings.json` and
+`~/.claude/CLAUDE.md`, runs `graphify install`, and adds `graphify-out/` to the global git
+ignore file. It trusts the OS certificate store (`UV_SYSTEM_CERTS`), which a TLS-inspecting
+proxy requires.
+
+Then, in a project: `/graphify .` in Claude Code, or `graphify update .` for a code-only graph
+without an LLM. graphify complements codegraph; it does not replace it.
+
+Remove: `graphify uninstall` and `uv tool uninstall graphifyy`.
