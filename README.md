@@ -95,6 +95,29 @@ repository does not silently change existing projects.
 
 It uses `codegraph serve --mcp` from `PATH`; no user-specific executable path is stored.
 
+## Machine Setup: codegraph
+
+[codegraph](https://www.npmjs.com/package/@colbymchenry/codegraph) is the MCP server that
+`manifests/mcp.json` declares. It is installed per machine, at user level, so every project
+and every session gets it. Needs Node.js. Run once on each machine (safe to repeat):
+
+```bash
+# Windows
+powershell -ExecutionPolicy Bypass -File .ai/common/scripts/install-codegraph.ps1
+# macOS / Linux
+sh .ai/common/scripts/install-codegraph.sh
+```
+
+The script installs a pinned `@colbymchenry/codegraph` with `npm -g`, registers
+`codegraph serve --mcp` as a user-scope MCP server in Claude Code, and adds `.codegraph/` to
+the global git ignore file. The tool names in `manifests/mcp.json` match the pinned version:
+check them before raising `-Version` / `--version`.
+
+Each project needs its own index: run `codegraph init` in the project root once. Until then
+the server answers "No CodeGraph project is loaded".
+
+Remove: `claude mcp remove codegraph -s user` and `npm uninstall -g @colbymchenry/codegraph`.
+
 ## Machine Setup: graphify
 
 [graphify](https://github.com/Graphify-Labs/graphify) turns a repository into a local
